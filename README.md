@@ -1,51 +1,162 @@
-# Website Phishing Detection using Machine Learning
+# Website Phishing Detection Using Machine Learning
 
-## Overview
-A machine-learning project that classifies websites as **Legitimate** or **Phishing** from 31 website-related input features.
+**Developed by:** Arijit Musib  
+**University:** Brainware University  
+**Course:** Master of Computer Applications (MCA)
 
-The notebook compares:
-- Logistic Regression
-- Decision Tree
-- Random Forest
+## Project Overview
 
-It evaluates models using accuracy, precision, recall, F1-score, confusion matrices, classification reports, and 5-fold cross-validation. It also performs hyperparameter tuning and saves the selected model.
+Website Phishing Detection is a machine learning project that identifies whether a website is legitimate or potentially phishing.
 
-## Dataset
-`phishing.csv` contains 11,054 rows and 32 columns in the supplied file. The target column is `class`:
-- `-1` = phishing
-- `1` = legitimate
+Phishing websites are designed to trick users into sharing sensitive information such as passwords, banking details, and personal information.
 
-The notebook converts these labels to:
-- `0` = legitimate
-- `1` = phishing
+This project uses website-related features and machine learning classification algorithms to distinguish between legitimate and phishing websites.
 
-The `Index` column is removed before training because it is only a row identifier.
+## Objectives
 
-## Run locally (Windows)
-1. Install Python 3.10 or later.
-2. Open this folder in VS Code.
-3. Open Terminal in VS Code and create a virtual environment:
+- Detect potentially fraudulent and phishing websites.
+- Apply machine learning algorithms for binary classification.
+- Compare different classification models.
+- Evaluate model performance using standard metrics.
+- Predict whether a website is legitimate or phishing based on its features.
 
-   ```bash
-   py -m venv .venv
-   .venv\\Scripts\\activate
-   ```
+## Technologies Used
 
-4. Install dependencies:
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Jupyter Notebook
+- Joblib
 
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
+## Machine Learning Algorithms
 
-5. Start Jupyter:
+The following algorithms are implemented:
 
-   ```bash
-   python -m jupyter notebook
-   ```
+1. **Logistic Regression** – A classification algorithm used for binary prediction.
+2. **Decision Tree Classifier** – Classifies websites using decision-making rules.
+3. **Random Forest Classifier** – Combines multiple decision trees to improve prediction performance.
 
-6. Open `Website_Phishing_Detection.ipynb` and choose **Kernel → Restart & Run All** (or **Run All**).
+## Dataset Information
 
-The notebook reads `phishing.csv` from the same folder and saves `phishing_detection_model.pkl`, `new_website_data.csv`, and `prediction_results.csv` when those cells run.
+The project uses a phishing website dataset containing:
 
-## Important
-This is an academic demonstration based on a fixed, labelled dataset. It does not verify a live URL and should not be treated as a browser security guarantee.
+- **Total records:** 11,054
+- **Total columns:** 32
+- **Input features:** 30 after removing the row identifier
+- **Target column:** `class`
+
+The target values are converted as follows:
+
+| Original value | Prediction label |
+|---|---|
+| -1 | Phishing (1) |
+| 1 | Legitimate (0) |
+
+The dataset includes website characteristics such as URL length, HTTPS usage, domain registration, subdomains, website traffic, and other security-related features.
+
+## Project Structure
+
+```text
+Website-Phishing-Detection/
+│
+├── Website_Phishing_Detection.ipynb
+├── phishing.csv
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/arijitmusib95/Website-Phishing-Detection.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd Website-Phishing-Detection
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the environment (Windows)
+
+```powershell
+.venv\Scripts\activate
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Launch Jupyter Notebook
+
+```bash
+python -m jupyter notebook
+```
+
+Open `Website_Phishing_Detection.ipynb` and run the cells from beginning to end.
+
+## Model Evaluation
+
+The project evaluates the trained models using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+- Classification Report
+- 5-Fold Cross-Validation
+
+GridSearchCV is also used for hyperparameter tuning.
+
+Actual model performance should be reported from the notebook after successfully executing all cells.
+
+## Prediction Output
+
+The model predicts one of two classes:
+
+- **Phishing (1):** The website is classified as potentially fraudulent.
+- **Legitimate (0):** The website is classified as legitimate.
+
+## Limitations
+
+- The model depends on the quality and representativeness of the training dataset.
+- Predictions are based on extracted website features rather than a live website security scan.
+- A machine learning prediction cannot guarantee that a website is safe.
+- Model performance on the dataset may differ from performance on real-world websites.
+
+This project is developed for educational and academic purposes. It should not be used as the only method for making cybersecurity decisions.
+
+## Future Improvements
+
+- Develop a web application for user-friendly phishing detection.
+- Integrate real-time URL feature extraction.
+- Improve model performance using additional datasets.
+- Explore advanced machine learning and deep learning techniques.
+- Build a browser extension for phishing website warnings.
+
+## Author
+
+**Arijit Musib**  
+MCA Student, Brainware University
+
+GitHub: https://github.com/arijitmusib95
+
+---
+
+**Project:** Website Phishing Detection Using Machine Learning  
+**Purpose:** Academic Data Science Project
